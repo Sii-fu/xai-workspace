@@ -4,7 +4,20 @@
       "Bash(npx tsc *)",
       "Bash(npx eslint *)",
       "PowerShell(npx tsc --noEmit 2>&1 | Select-Object -First 30)",
-      "PowerShell(npx tsc --noEmit 2>&1 | Select-Object -First 40)"
+      "PowerShell(npx tsc --noEmit 2>&1 | Select-Object -First 40)",
+      "mcp__mcp-registry__list_connectors",
+      "mcp__mcp-registry__search_mcp_registry",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "mcp__claude-in-chrome__navigate",
+      "mcp__claude-in-chrome__computer",
+      "Bash(npm install *)",
+      "Bash(npx next *)",
+      "Bash(node -e \"const l=require\\('lucide-react'\\); console.log\\(Object.keys\\(l\\).filter\\(n=>/git|hub|link|twit|brand|social|share|user|contact/i.test\\(n\\)\\).join\\(', '\\)\\)\")",
+      "Bash(node -e \"const l=require\\('lucide-react'\\); console.log\\('Bird:',!!l.Bird,'Twitter:',!!l.Twitter,'AtSign:',!!l.AtSign\\)\")",
+      "Bash(node -e \"const l=require\\('lucide-react'\\); ['Globe','FolderGit2','Mail','Briefcase','MessageCircle','AtSign','Code2','Rss'].forEach\\(n=>console.log\\(n, n in l\\)\\)\")",
+      "Bash(node -e \"const l=require\\('lucide-react'\\); ['Bird','FolderGit2','Briefcase'].forEach\\(n=>console.log\\(n, n in l\\)\\)\")",
+      "Bash(node -e \"const l=require\\('lucide-react'\\); ['Github','Linkedin','Bird','Mail','ArrowUpRight','Linkedin','Share2','AtSign','MessageCircle','Send','Rss'].forEach\\(n=>console.log\\(n+':', !!l[n]\\)\\)\")",
+      "Bash(node -e \"const l=require\\('lucide-react'\\); ['Code2','Link','Globe','Linkedin2','Briefcase','Terminal'].forEach\\(n=>console.log\\(n+':', !!l[n]\\)\\)\")"
     ]
   }
 }

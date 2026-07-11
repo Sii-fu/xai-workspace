@@ -47,6 +47,14 @@ const BUTTON_CLASS =
   'duration-200 hover:bg-accent-light focus:outline-none focus-visible:ring-2 ' +
   'focus-visible:ring-accent/50';
 
+// Glassmorphic secondary action — quieter than the accent-filled primary so the
+// pair reads as one CTA and its lower-priority companion.
+const SECONDARY_BUTTON_CLASS =
+  'pointer-events-auto inline-flex items-center gap-2 rounded-full border border-border ' +
+  'bg-foreground/5 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-sm ' +
+  'transition-colors duration-200 hover:bg-foreground/10 focus:outline-none ' +
+  'focus-visible:ring-2 focus-visible:ring-accent/50';
+
 // ─── Props ────────────────────────────────────────────────────────────────────
 
 export interface HeroSideCopyProps {
@@ -106,17 +114,29 @@ export function HeroSideCopy({ reducedMotion, desktopGroupRef, mobileGroupRef }:
         >
           {SUBTEXT}
         </motion.p>
-        <motion.button
-          type="button"
+        <motion.div
           variants={BUTTON_VARIANTS}
           initial={initial}
           animate="visible"
-          whileHover={reducedMotion ? undefined : { scale: 1.04 }}
-          whileTap={reducedMotion ? undefined : { scale: 0.96 }}
-          className={`absolute top-[75%] right-10 -translate-y-1/2 xl:right-16 ${BUTTON_CLASS}`}
+          className="absolute top-[75%] right-10 flex -translate-y-1/2 items-center gap-3 xl:right-16"
         >
-          View plans
-        </motion.button>
+          <motion.button
+            type="button"
+            whileHover={reducedMotion ? undefined : { scale: 1.04 }}
+            whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+            className={BUTTON_CLASS}
+          >
+            View plans
+          </motion.button>
+          <motion.button
+            type="button"
+            whileHover={reducedMotion ? undefined : { scale: 1.04 }}
+            whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+            className={SECONDARY_BUTTON_CLASS}
+          >
+            Watch demo
+          </motion.button>
+        </motion.div>
       </div>
 
       {/* Mobile/tablet: centered stack, clear of the fixed "SCROLL" cue below it. */}
@@ -140,17 +160,29 @@ export function HeroSideCopy({ reducedMotion, desktopGroupRef, mobileGroupRef }:
         >
           {SUBTEXT}
         </motion.p>
-        <motion.button
-          type="button"
+        <motion.div
           variants={BUTTON_VARIANTS}
           initial={initial}
           animate="visible"
-          whileHover={reducedMotion ? undefined : { scale: 1.04 }}
-          whileTap={reducedMotion ? undefined : { scale: 0.96 }}
-          className={`mt-1 ${BUTTON_CLASS}`}
+          className="mt-1 flex items-center justify-center gap-3"
         >
-          View plans
-        </motion.button>
+          <motion.button
+            type="button"
+            whileHover={reducedMotion ? undefined : { scale: 1.04 }}
+            whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+            className={BUTTON_CLASS}
+          >
+            View plans
+          </motion.button>
+          <motion.button
+            type="button"
+            whileHover={reducedMotion ? undefined : { scale: 1.04 }}
+            whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+            className={SECONDARY_BUTTON_CLASS}
+          >
+            Watch demo
+          </motion.button>
+        </motion.div>
       </div>
     </>
   );

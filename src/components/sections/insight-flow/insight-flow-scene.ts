@@ -373,8 +373,8 @@ export class InsightFlowScene {
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.bloom = new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.5, // strength
-      0.5, // radius
+      1, // strength
+      1, // radius
       0.42, // threshold — high enough that the lit white body doesn't bloom,
       //        while the hot particle cores + thread still do
     );
@@ -501,7 +501,7 @@ export class InsightFlowScene {
         uColLow: { value: COL_DEEP.clone() }, // deep blue troughs
         uColHigh: { value: COL_ACCENT.clone() }, // digital-cyan crests
         uOpacity: { value: 0.5 },
-        uSize: { value: 5.5 },
+        uSize: { value: 4 },
         uBrightness: { value: 0.1 },
         uWaveHeight: { value: 3.0 },
         uFlow: { value: 1.0 },

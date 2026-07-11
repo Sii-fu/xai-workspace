@@ -1,12 +1,26 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
+import { X } from 'lucide-react';
 import { InsightFlowScene } from './insight-flow-scene';
 import { ScrollAnnotationLabel } from './scroll-annotation-label';
+import { Dashboard } from '../dashboard';
 
 /**
  * @file insight-flow.tsx
@@ -56,7 +70,7 @@ const PHASES: Phase[] = [
     index: '01',
     title: 'Ingest Data',
     // Present the whole time the scattered points are forming the tornado.
-    body: 'Thousands of scattered signals — raw and unstructured — pulled into a single organized stream.',
+    body: 'Thousands of scattered signals, raw and unstructured, pulled into a single organized stream.',
     window: [0.0, 0.04, 0.26, 0.32],
   },
   {
@@ -71,7 +85,7 @@ const PHASES: Phase[] = [
     index: '03',
     title: 'Generate Insight',
     // Appears only once the dashboard has flipped up to face the viewer.
-    body: "What comes out isn't more data — it's a workspace of charts, signals, and automations, ready to act on.",
+    body: "What comes out isn't more data, it's a workspace of charts, signals, and automations, ready to act on.",
     window: [0.8, 0.87, 0.99, 1.02],
   },
 ];
@@ -191,10 +205,13 @@ function PhaseCaption({
  *
  * @motion
  * The whole cluster's reveal (fade + slide-up) is owned by the parent wrapper.
- * Here we only drive the *back* screen's own "emergence": as the Generate phase
- * completes it slides up-left out from behind the front screen and fades in, so
- * the second view reads as freshly authored rather than pre-placed. All of it is
- * `useTransform` off the shared `progress` — no state, no per-frame re-render.
+ * Here we drive two things: the *back* screen's "emergence" (as the Generate
+ * phase completes it slides up-left out from behind the front screen and fades
+ * in, so the second view reads as freshly authored rather than pre-placed), and
+ * a cursor-reactive parallax tilt — while hovered, both screens lean together
+ * toward the pointer on a shared 3D perspective and spring back on leave. All of
+ * it is `useMotionValue` / `useSpring` / `useTransform` — no state, no per-frame
+ * re-render.
  *
  * @accessibility
  * Under reduced motion both screens are shown statically at their resting
@@ -217,10 +234,39 @@ function DashboardShowcase({
   const backX = useTransform(progress, [0.8, 0.98], ['0%', '-26%']);
   const backY = useTransform(progress, [0.8, 0.98], ['0%', '-13%']);
 
+  // ── Cursor-reactive parallax tilt ────────────────────────────────────────
+  // The pointer's position over the cluster (normalised to −0.5..0.5 on each
+  // axis) feeds two springs; the whole 3D group leans *toward* the cursor and
+  // eases back to rest on leave. Everything below is `useMotionValue` /
+  // `useSpring` — cursor movement drives the transform imperatively and never
+  // triggers a React re-render, per the project's performance guidelines.
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const springCfg = { stiffness: 150, damping: 18, mass: 0.6 };
+  // Base left-facing tilt (TILT) plus a ±10° lean tracking the cursor's X; the
+  // vertical lean is inverted so the top edge dips away as the cursor rises.
+  const rotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [TILT - 10, TILT + 10]), springCfg);
+  const rotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [10, -10]), springCfg);
+
+  const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    pointerX.set((e.clientX - rect.left) / rect.width - 0.5);
+    pointerY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+  const handlePointerLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
   return (
     <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center justify-end pr-[4vw] sm:pr-[6vw]">
       <div
-        className="relative w-[72vw] max-w-[760px] min-w-[260px] sm:w-[54vw]"
+        onPointerMove={reducedMotion ? undefined : handlePointerMove}
+        onPointerLeave={reducedMotion ? undefined : handlePointerLeave}
+        className={[
+          'relative w-[82vw] max-w-[980px] min-w-[280px] sm:w-[64vw]',
+          reducedMotion ? '' : 'pointer-events-auto',
+        ].join(' ')}
         style={{ perspective: 1700 }}
       >
         {/* Ambient glow seating the product in the scene. */}
@@ -229,36 +275,47 @@ function DashboardShowcase({
           className="pointer-events-none absolute -inset-10 rounded-[40px] bg-accent/10 blur-3xl"
         />
 
-        {/* Back screen — the second generated view; slides out from behind. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <motion.img
-          src="/image2.png"
-          alt=""
-          aria-hidden
-          draggable={false}
+        {/* 3D tilt group — both screens share one perspective and lean together
+            toward the cursor. Static (base tilt only) under reduced motion. */}
+        <motion.div
           style={
             reducedMotion
-              ? { transform: `translate(-24%, -13%) rotateY(${TILT}deg) scale(0.9)`, opacity: 0.9 }
-              : { rotateY: TILT, scale: 0.9, x: backX, y: backY, opacity: backOpacity }
+              ? { rotateY: TILT, transformStyle: 'preserve-3d' }
+              : { rotateX, rotateY, transformStyle: 'preserve-3d' }
           }
-          className="absolute top-0 left-0 h-auto w-full rounded-xl ring-1 shadow-2xl ring-white/10"
-        />
+          className="relative"
+        >
+          {/* Back screen — the second generated view; slides out from behind. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <motion.img
+            src="/image2.png"
+            alt=""
+            aria-hidden
+            draggable={false}
+            style={
+              reducedMotion
+                ? { transform: 'translate(-24%, -13%) scale(0.9)', opacity: 0.9 }
+                : { scale: 0.9, x: backX, y: backY, opacity: backOpacity }
+            }
+            className="absolute top-0 left-0 h-auto w-full rounded-xl ring-1 shadow-2xl ring-white/10"
+          />
 
-        {/* Front screen — the primary generated dashboard, on top. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <motion.img
-          src="/image.png"
-          alt="Xai intelligence workspace — generated dashboard"
-          draggable={false}
-          style={reducedMotion ? { transform: `rotateY(${TILT}deg)` } : { rotateY: TILT }}
-          className="relative h-auto w-full rounded-xl ring-1 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.85)] ring-white/15"
-        />
+          {/* Front screen — the primary generated dashboard, on top. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <motion.img
+            src="/image.png"
+            alt="Xai intelligence workspace — generated dashboard"
+            draggable={false}
+            className="relative h-auto w-full rounded-xl ring-1 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.85)] ring-white/15"
+          />
+        </motion.div>
 
-        {/* View Live Demo — flat (untilted), pinned to the cluster corner. */}
+        {/* View Live Demo — flat (untilted), sits outside the tilt group and is
+            pinned to the cluster corner so it stays readable at any lean. */}
         <button
           type="button"
           onClick={onDemo}
-          className="pointer-events-auto absolute right-4 bottom-4 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-[#0A0E14] shadow-lg transition-transform hover:scale-[1.03] active:scale-95"
+          className="pointer-events-auto absolute right-4 bottom-4 z-10 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-[#0A0E14] shadow-lg transition-transform hover:scale-[1.03] active:scale-95"
         >
           View Live Demo
         </button>
@@ -267,10 +324,89 @@ function DashboardShowcase({
   );
 }
 
+// ─── Floating live-demo modal ─────────────────────────────────────────────────
+
+/**
+ * A floating, in-page window that mounts the real {@link Dashboard} on top of
+ * the Insight Flow stage — no route change. The user opens it from "View Live
+ * Demo", inspects the interactive workspace, and dismisses it (corner ✕, the
+ * backdrop, or Esc) to drop straight back onto the pinned scroll where they
+ * left off.
+ *
+ * @architecture
+ * Rendered as a `fixed inset-0` overlay so it escapes the pinned/transformed
+ * stage's stacking context and always fills the viewport. The dashboard is
+ * embedded with `h-full` (overriding its default `h-screen`) so it fits the
+ * framed, inset window rather than bleeding past its rounded border.
+ *
+ * @motion
+ * Backdrop fades; the window springs up + scales in via Framer Motion, mirroring
+ * the dashboard's own modals for a consistent feel. `AnimatePresence` drives a
+ * clean exit so closing doesn't hard-cut.
+ */
+function DashboardDemoModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  // Close on Escape, and lock body scroll while the window is up so the wheel
+  // drives the dashboard's own overflow rather than the pinned page beneath.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open, onClose]);
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          // Opt this overlay out of the global Lenis scroll so the wheel drives
+          // the embedded Dashboard's own overflow instead of the page beneath.
+          data-lenis-prevent
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Live dashboard demo"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 18 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative h-[88vh] w-full max-w-[1400px] overflow-hidden rounded-2xl border border-white/10 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.85)]"
+          >
+            {/* Close affordance — floats over the dashboard's own top bar. */}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close demo"
+              className="absolute top-3 right-3 z-10 rounded-lg border border-white/15 bg-black/50 p-2 text-white/80 backdrop-blur-md transition-colors hover:bg-black/70 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <Dashboard className="h-full" />
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function InsightFlow() {
-  const router = useRouter();
+  const [demoOpen, setDemoOpen] = useState(false);
   const prefersReduced = useReducedMotion();
   const reducedMotion = prefersReduced ?? false;
 
@@ -381,6 +517,7 @@ export function InsightFlow() {
 
   return (
     <section
+      id="insight-flow"
       ref={sectionRef}
       className="relative bg-[#050913]"
       style={{ height: reducedMotion ? 'auto' : '460vh' }}
@@ -450,7 +587,7 @@ export function InsightFlow() {
           <DashboardShowcase
             progress={progress}
             reducedMotion={reducedMotion}
-            onDemo={() => router.push('/demo')}
+            onDemo={() => setDemoOpen(true)}
           />
         </motion.div>
 
@@ -474,6 +611,11 @@ export function InsightFlow() {
           </div>
         )}
       </motion.div>
+
+      {/* Floating live-demo window — rendered outside the pinned stage so its
+          `fixed` positioning resolves against the viewport, not the stage's
+          GSAP transform. Opens the real interactive Dashboard in place. */}
+      <DashboardDemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
     </section>
   );
 }
