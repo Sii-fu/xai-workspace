@@ -31,6 +31,22 @@ const SUBTEXT_VARIANTS: Variants = {
   },
 };
 
+// Enters last, just after the subtext settles — the copy's call to action.
+const BUTTON_VARIANTS: Variants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { delay: 0.95, duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
+const BUTTON_CLASS =
+  'pointer-events-auto inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 ' +
+  'text-sm font-semibold text-background shadow-lg shadow-accent/20 transition-colors ' +
+  'duration-200 hover:bg-accent-light focus:outline-none focus-visible:ring-2 ' +
+  'focus-visible:ring-accent/50';
+
 // ─── Props ────────────────────────────────────────────────────────────────────
 
 export interface HeroSideCopyProps {
@@ -90,6 +106,17 @@ export function HeroSideCopy({ reducedMotion, desktopGroupRef, mobileGroupRef }:
         >
           {SUBTEXT}
         </motion.p>
+        <motion.button
+          type="button"
+          variants={BUTTON_VARIANTS}
+          initial={initial}
+          animate="visible"
+          whileHover={reducedMotion ? undefined : { scale: 1.04 }}
+          whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+          className={`absolute top-[75%] right-10 -translate-y-1/2 xl:right-16 ${BUTTON_CLASS}`}
+        >
+          View plans
+        </motion.button>
       </div>
 
       {/* Mobile/tablet: centered stack, clear of the fixed "SCROLL" cue below it. */}
@@ -113,6 +140,17 @@ export function HeroSideCopy({ reducedMotion, desktopGroupRef, mobileGroupRef }:
         >
           {SUBTEXT}
         </motion.p>
+        <motion.button
+          type="button"
+          variants={BUTTON_VARIANTS}
+          initial={initial}
+          animate="visible"
+          whileHover={reducedMotion ? undefined : { scale: 1.04 }}
+          whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+          className={`mt-1 ${BUTTON_CLASS}`}
+        >
+          View plans
+        </motion.button>
       </div>
     </>
   );

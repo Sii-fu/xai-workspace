@@ -127,10 +127,10 @@ interface AnnotationSpec {
  */
 const ANNOTATIONS: AnnotationSpec[] = [
   // ── 01 · Ingest — labels ring the particle field, then collapse to centre. ──
-  { section: 'ingest', text: 'Unstructured signals', position: { x: '35%', y: '35%' }, startPosition: { x: '20%', y: '30%' }, endPosition: { x: '50%', y: '48%' }, triggerRange: [0.3, 0.79], size: { from: 35, to: 12 }, enter: { x: -50, y: 0 }, exit: { x: 50, y: 20 } },
+  { section: 'ingest', text: 'Unstructured signals', position: { x: '35%', y: '35%' }, startPosition: { x: '20%', y: '30%' }, endPosition: { x: '50%', y: '48%' }, triggerRange: [0.3, 0.8], size: { from: 35, to: 12 }, enter: { x: -50, y: 0 }, exit: { x: 50, y: 20 } },
   { section: 'ingest', text: 'Event logs', position: { x: '70%', y: '20%' }, startPosition: { x: '82%', y: '16%' }, endPosition: { x: '58%', y: '30%' }, triggerRange: [0.4, 0.9], size: { from: 38, to: 18 }, enter: { x: -50, y: 0 }, exit: { x: -50, y: 0 }, hideOnMobile: true },
   { section: 'ingest', text: 'Documents', position: { x: '35%', y: '65%' }, startPosition: { x: '22%', y: '72%' }, endPosition: { x: '50%', y: '52%' }, triggerRange: [0.5, 1], size: { from: 35, to: 15 }, enter: { x: 0, y: 20 }, exit: { x: 50, y: -50 }, hideOnMobile: true },
-  { section: 'ingest', text: 'Metrics stream', position: { x: '65%', y: '60%' }, startPosition: { x: '78%', y: '76%' }, endPosition: { x: '52%', y: '52%' }, triggerRange: [0.6, 1], size: { from: 30, to: 15 }, enter: { x: 0, y: 20 }, exit: { x: -50, y: -70 }, hideOnMobile: true },
+  { section: 'ingest', text: 'Metrics stream', position: { x: '65%', y: '60%' }, startPosition: { x: '78%', y: '76%' }, endPosition: { x: '52%', y: '52%' }, triggerRange: [0.4, 1], size: { from: 30, to: 15 }, enter: { x: 0, y: 20 }, exit: { x: -50, y: -70 }, hideOnMobile: true },
   { section: 'ingest', text: 'Converging', position: { x: '70%', y: '50%' }, startPosition: { x: '90%', y: '50%' }, endPosition: { x: '70%', y: '50%' }, triggerRange: [0.75, 1.9], size: { from: 15, to: 45 }, enter: { x: 0, y: 14 }, exit: { x: 0, y: 0 } },
 
   // ── 02 · Analyze — labels run down the funnel; the Core label is persistent. ──
@@ -176,6 +176,94 @@ function PhaseCaption({
       </h2>
       <p className="text-start max-w-xl text-sm leading-relaxed text-muted sm:text-base">{phase.body}</p>
     </motion.div>
+  );
+}
+
+// ─── Generated-dashboard showcase ─────────────────────────────────────────────
+
+/**
+ * The "Generate Insight" payoff: two real product screenshots
+ * (`/public/image.png` + `/public/image2.png`) staged on the right of the frame
+ * like a hardware/product shot — a primary dashboard in front and a second view
+ * peeking out behind it, both tilted in a shared 3D perspective. This is what
+ * the phase's copy points at: the Xai core *generating* a workspace the user can
+ * act on.
+ *
+ * @motion
+ * The whole cluster's reveal (fade + slide-up) is owned by the parent wrapper.
+ * Here we only drive the *back* screen's own "emergence": as the Generate phase
+ * completes it slides up-left out from behind the front screen and fades in, so
+ * the second view reads as freshly authored rather than pre-placed. All of it is
+ * `useTransform` off the shared `progress` — no state, no per-frame re-render.
+ *
+ * @accessibility
+ * Under reduced motion both screens are shown statically at their resting
+ * offsets, so the product payoff is still delivered without any scrub.
+ */
+function DashboardShowcase({
+  progress,
+  reducedMotion,
+  onDemo,
+}: {
+  progress: ReturnType<typeof useMotionValue<number>>;
+  reducedMotion: boolean;
+  onDemo: () => void;
+}) {
+  /** Shared perspective tilt (deg) — both screens face slightly to the left. */
+  const TILT = -16;
+
+  // Back screen emerges up-left from behind the front one as the phase lands.
+  const backOpacity = useTransform(progress, [0.8, 0.92], [0, 0.92]);
+  const backX = useTransform(progress, [0.8, 0.98], ['0%', '-26%']);
+  const backY = useTransform(progress, [0.8, 0.98], ['0%', '-13%']);
+
+  return (
+    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center justify-end pr-[4vw] sm:pr-[6vw]">
+      <div
+        className="relative w-[72vw] max-w-[760px] min-w-[260px] sm:w-[54vw]"
+        style={{ perspective: 1700 }}
+      >
+        {/* Ambient glow seating the product in the scene. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -inset-10 rounded-[40px] bg-accent/10 blur-3xl"
+        />
+
+        {/* Back screen — the second generated view; slides out from behind. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <motion.img
+          src="/image2.png"
+          alt=""
+          aria-hidden
+          draggable={false}
+          style={
+            reducedMotion
+              ? { transform: `translate(-24%, -13%) rotateY(${TILT}deg) scale(0.9)`, opacity: 0.9 }
+              : { rotateY: TILT, scale: 0.9, x: backX, y: backY, opacity: backOpacity }
+          }
+          className="absolute top-0 left-0 h-auto w-full rounded-xl ring-1 shadow-2xl ring-white/10"
+        />
+
+        {/* Front screen — the primary generated dashboard, on top. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <motion.img
+          src="/image.png"
+          alt="Xai intelligence workspace — generated dashboard"
+          draggable={false}
+          style={reducedMotion ? { transform: `rotateY(${TILT}deg)` } : { rotateY: TILT }}
+          className="relative h-auto w-full rounded-xl ring-1 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.85)] ring-white/15"
+        />
+
+        {/* View Live Demo — flat (untilted), pinned to the cluster corner. */}
+        <button
+          type="button"
+          onClick={onDemo}
+          className="pointer-events-auto absolute right-4 bottom-4 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-[#0A0E14] shadow-lg transition-transform hover:scale-[1.03] active:scale-95"
+        >
+          View Live Demo
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -345,48 +433,25 @@ export function InsightFlow() {
             <PhaseCaption key={phase.index} phase={phase} progress={progress} />
           ))}
 
-        {/* Dashboard image — a static picture of two overlapping workspace
-            screens (see /public/dashboard-screens.svg), revealed with a plain
-            fade + slide-up. No 3D tilt, glass, float, or parallax. The image
-            container is `relative` so the "View Live Demo" button can pin to its
-            bottom-right corner. Pointer events are enabled only once the reveal
-            completes (imperatively, via the ScrollTrigger onUpdate). */}
+        {/* Generated-dashboard showcase — two real product screenshots staged on
+            the right as a tilted, stacked product shot (see DashboardShowcase),
+            revealed with a plain fade + slide-up. The wrapper owns the reveal and
+            the pointer-events gate (enabled only once the reveal completes, set
+            imperatively via the ScrollTrigger onUpdate); DashboardShowcase owns
+            the layout and the back screen's emergence. */}
         <motion.div
           ref={dashWrapRef}
           style={reducedMotion ? undefined : { opacity: dashOpacity, y: dashY }}
           className={[
-            'absolute inset-0 z-20 m-auto flex aspect-[3/2] h-[66vh] max-h-[560px] w-auto max-w-[94vw] items-center justify-center',
+            'absolute inset-0 z-20',
             reducedMotion ? 'pointer-events-auto' : 'pointer-events-none',
           ].join(' ')}
         >
-          <div className="relative h-full w-full">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/image.png"
-              alt="Xai intelligence workspace — dashboard preview"
-              className="h-full w-full object-contain"
-              draggable={false}
-            />
-            <button
-              type="button"
-              onClick={() => router.push('/demo')}
-              style={{
-                position: 'absolute',
-                bottom: 20,
-                right: 20,
-                padding: '10px 20px',
-                borderRadius: 8,
-                background: '#4FD8E8',
-                color: '#0A0E14',
-                fontWeight: 600,
-                fontSize: 14,
-                border: 'none',
-                cursor: 'pointer',
-              }}
-            >
-              View Live Demo
-            </button>
-          </div>
+          <DashboardShowcase
+            progress={progress}
+            reducedMotion={reducedMotion}
+            onDemo={() => router.push('/demo')}
+          />
         </motion.div>
 
         {/* Scroll hint (start of sequence). */}
