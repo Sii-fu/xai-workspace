@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors */
+  --color-background: #0B0B0C;
+  /* Deep Charcoal/Off-Black */
+  --color-foreground: #FAFAFA;
+  /* Bright Off-White */
+  --color-muted: #A1A1AA;
+  /* Cool Gray */
+  --color-border: #27272A;
+  /* Soft, thin divider */
+
+  --color-accent: #38BDF8;
+  /* Digital Cyan */
+  --color-accent-dark: #06B6D4;
+  /* Darker Cyan for gradients */
+  --color-accent-light: #67E8F9;
+  /* Lighter Cyan for glows */
+
+  /* Font Families
+     `--font-display` intentionally mirrors `--font-sans` (Inter): the entire
+     project — Hero, Insight Flow, dashboards — uses the Hero's Inter typeface
+     for one consistent voice. The `font-display` class is kept as a semantic
+     alias for headings so callers need not change, but it resolves to Inter. */
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Inter", sans-serif;
+  --font-mono: "Fira Code", monospace;
+
+  /* Custom Animations */
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-fade-in: fadeIn 0.5s ease-out forwards;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+/* Base resets & global styles */
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Inter:wght@300..900&display=swap');
+
+  html,
+  body {
+    height: 100%;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Premium scrollbar aesthetic */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0B0B0C;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #27272A;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3F3F46;
+  }
+}

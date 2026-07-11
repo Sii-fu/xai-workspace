@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" fill="none" font-family="Inter, system-ui, sans-serif">
+  <!--
+    Placeholder: two overlapping "Xai workspace" dashboard screens (one offset
+    behind the other). Transparent canvas so the wave/particle scene shows around
+    the screens. Swap this file for a real screenshot later — no code changes
+    needed, just keep the ~3:2 aspect and the name `dashboard-screens.svg`.
+  -->
+
+  <!-- ── Back screen (offset up-right, dimmed) ── -->
+  <g opacity="0.5">
+    <rect x="360" y="34" width="1046" height="612" rx="16" fill="#0c1119" stroke="#4FD8E8" stroke-opacity="0.18"/>
+    <rect x="360" y="34" width="210" height="612" rx="16" fill="#0e151e" fill-opacity="0.7"/>
+    <rect x="600" y="70" width="150" height="20" rx="5" fill="#1b2a38"/>
+    <rect x="600" y="120" width="360" height="150" rx="10" fill="#121a24"/>
+    <rect x="984" y="120" width="360" height="150" rx="10" fill="#121a24"/>
+    <rect x="600" y="300" width="744" height="300" rx="10" fill="#101822"/>
+  </g>
+
+  <!-- ── Front screen (main) ── -->
+  <rect x="30" y="250" width="1180" height="676" rx="18" fill="#0b1017" stroke="#4FD8E8" stroke-opacity="0.28"/>
+
+  <!-- Sidebar -->
+  <rect x="46" y="270" width="204" height="640" rx="12" fill="#0f161f"/>
+  <rect x="62" y="288" width="26" height="26" rx="6" fill="#4FD8E8" fill-opacity="0.9"/>
+  <rect x="96" y="292" width="110" height="18" rx="5" fill="#1b2a38"/>
+  <rect x="62" y="332" width="172" height="30" rx="15" fill="#4FD8E8" fill-opacity="0.12" stroke="#4FD8E8" stroke-opacity="0.3"/>
+  <rect x="62" y="380" width="172" height="30" rx="8" fill="#4FD8E8" fill-opacity="0.12"/>
+  <rect x="78" y="391" width="90" height="10" rx="4" fill="#4FD8E8" fill-opacity="0.7"/>
+  <rect x="62" y="440" width="90" height="10" rx="4" fill="#243545"/>
+  <rect x="78" y="470" width="130" height="9" rx="4" fill="#1a2733"/>
+  <rect x="78" y="494" width="110" height="9" rx="4" fill="#1a2733"/>
+  <rect x="78" y="518" width="124" height="9" rx="4" fill="#1a2733"/>
+  <rect x="62" y="560" width="90" height="10" rx="4" fill="#243545"/>
+  <rect x="78" y="590" width="130" height="9" rx="4" fill="#1a2733"/>
+  <rect x="78" y="614" width="104" height="9" rx="4" fill="#1a2733"/>
+
+  <!-- Header -->
+  <text x="286" y="300" fill="#e8f1f8" font-size="22" font-weight="700">Analytics</text>
+  <rect x="286" y="316" width="80" height="10" rx="4" fill="#243545"/>
+  <rect x="820" y="286" width="110" height="30" rx="7" fill="#111a24" stroke="#243545"/>
+  <rect x="946" y="286" width="110" height="30" rx="7" fill="#111a24" stroke="#243545"/>
+  <rect x="1072" y="286" width="122" height="30" rx="7" fill="#111a24" stroke="#243545"/>
+
+  <!-- KPI cards (left column) -->
+  <rect x="286" y="360" width="360" height="88" rx="10" fill="#121a24" stroke="#ffffff" stroke-opacity="0.05"/>
+  <rect x="306" y="382" width="120" height="9" rx="4" fill="#31404f"/>
+  <text x="306" y="424" fill="#e8f1f8" font-size="24" font-weight="700">251</text>
+
+  <rect x="286" y="462" width="360" height="88" rx="10" fill="#121a24" stroke="#ffffff" stroke-opacity="0.05"/>
+  <rect x="306" y="484" width="150" height="9" rx="4" fill="#31404f"/>
+  <text x="306" y="526" fill="#e8f1f8" font-size="24" font-weight="700">15.1%</text>
+
+  <!-- Donut card (right) -->
+  <rect x="670" y="360" width="524" height="190" rx="10" fill="#121a24" stroke="#ffffff" stroke-opacity="0.05"/>
+  <text x="690" y="392" fill="#c3d1dc" font-size="13" font-weight="600">Active Run-Times</text>
+  <g transform="translate(932,468)">
+    <circle r="60" fill="none" stroke="#183350" stroke-width="20"/>
+    <circle r="60" fill="none" stroke="#4FD8E8" stroke-width="20" stroke-linecap="round"
+            stroke-dasharray="264 377" transform="rotate(-90)"/>
+    <text x="0" y="-2" fill="#eaf6ff" font-size="26" font-weight="700" text-anchor="middle">168</text>
+    <text x="0" y="18" fill="#6f8296" font-size="11" text-anchor="middle">active nodes</text>
+  </g>
+
+  <!-- Table -->
+  <rect x="286" y="580" width="908" height="330" rx="10" fill="#0f1620" stroke="#ffffff" stroke-opacity="0.05"/>
+  <rect x="286" y="580" width="908" height="40" rx="10" fill="#141d28"/>
+  <rect x="306" y="596" width="90" height="9" rx="4" fill="#31404f"/>
+  <rect x="470" y="596" width="80" height="9" rx="4" fill="#31404f"/>
+  <rect x="640" y="596" width="70" height="9" rx="4" fill="#31404f"/>
+  <rect x="800" y="596" width="70" height="9" rx="4" fill="#31404f"/>
+  <rect x="960" y="596" width="80" height="9" rx="4" fill="#31404f"/>
+
+  <g>
+    <rect x="306" y="646" width="200" height="10" rx="4" fill="#2a3947"/>
+    <rect x="470" y="646" width="120" height="10" rx="4" fill="#22303d"/>
+    <rect x="640" y="646" width="50" height="10" rx="4" fill="#22303d"/>
+    <rect x="800" y="646" width="50" height="10" rx="4" fill="#22303d"/>
+    <rect x="960" y="641" width="60" height="20" rx="10" fill="#7f1d1d" fill-opacity="0.4"/>
+  </g>
+  <g>
+    <rect x="306" y="702" width="220" height="10" rx="4" fill="#2a3947"/>
+    <rect x="470" y="702" width="120" height="10" rx="4" fill="#22303d"/>
+    <rect x="640" y="702" width="50" height="10" rx="4" fill="#22303d"/>
+    <rect x="800" y="702" width="50" height="10" rx="4" fill="#22303d"/>
+    <rect x="960" y="697" width="60" height="20" rx="10" fill="#78350f" fill-opacity="0.4"/>
+  </g>
+  <g>
+    <rect x="306" y="758" width="210" height="10" rx="4" fill="#2a3947"/>
+    <rect x="470" y="758" width="120" height="10" rx="4" fill="#22303d"/>
+    <rect x="640" y="758" width="50" height="10" rx="4" fill="#22303d"/>
+    <rect x="800" y="758" width="50" height="10" rx="4" fill="#22303d"/>
+    <rect x="960" y="753" width="60" height="20" rx="10" fill="#78350f" fill-opacity="0.4"/>
+  </g>
+  <g>
+    <rect x="306" y="814" width="230" height="10" rx="4" fill="#2a3947"/>
+    <rect x="470" y="814" width="120" height="10" rx="4" fill="#22303d"/>
+    <rect x="640" y="814" width="50" height="10" rx="4" fill="#22303d"/>
+    <rect x="800" y="814" width="50" height="10" rx="4" fill="#22303d"/>
+    <rect x="960" y="809" width="60" height="20" rx="10" fill="#064e3b" fill-opacity="0.5"/>
+  </g>
+</svg>
